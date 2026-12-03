@@ -28,7 +28,7 @@ console.log(this); // undefined
 
 // 2. Function scope:
 /*
-In case of "this" keyword in funcitions
+In case of "this" keyword in functions
 Window object is only for non ES module and non strict mode, for rest it will be undefined
 */
 
@@ -93,6 +93,9 @@ const obj = {
 
 obj.getName(); // Name: tejas
 obj.getName2(); // Cannot read properties of undefined (reading 'name') because "this" inside a arrow function is undefined
+
+// In above example for the arrow function, the this inside an arrow function inherits the propery from their surrounding scope,
+// in non-ES script global scope is surrounding scope, this=window, so therefore window.name is undefined.
 
 // 5. this keyword inside a nested function
 /**
