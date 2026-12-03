@@ -163,5 +163,5 @@ button2.click();
 /**
 Output:
 Window
-""
+undefined
  */
