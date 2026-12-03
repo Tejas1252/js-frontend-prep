@@ -114,4 +114,20 @@ const obj2 = {
 
 obj2.getName(); // tejas (this inside a nested function will refer to the this of enclosing function)
 
-// 6. this keyword inside a DOM element refers to the HTMLelement it's being used
+// 6. this inside nested normal function
+
+const user = {
+  name: "Tejas",
+
+  showName() {
+    function inner() {
+      console.log(this.name);
+    }
+
+    inner();
+  },
+};
+
+user.showName(); // undefined as "this" inside inner() refers to window and window.name is undefined
+
+// 7. this keyword inside a DOM element refers to the HTMLelement it's being used
