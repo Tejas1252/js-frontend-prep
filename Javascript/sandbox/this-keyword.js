@@ -131,3 +131,37 @@ const user = {
 user.showName(); // undefined as "this" inside inner() refers to window and window.name is undefined
 
 // 7. this keyword inside a DOM element refers to the HTMLelement it's being used
+
+const button = document.createElement("button");
+
+button.textContent = "Click me";
+
+button.addEventListener("click", function () {
+  console.log(this);
+  console.log(this.textContent);
+});
+
+button.click();
+/**
+Output:
+<button>Click me</button>
+Click me
+ */
+
+// arrow function:
+
+const button2 = document.createElement("button");
+
+button2.textContent = "Click me";
+
+button2.addEventListener("click", () => {
+  console.log(this);
+  console.log(this.textContent);
+});
+
+button2.click();
+/**
+Output:
+Window
+""
+ */
