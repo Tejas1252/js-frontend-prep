@@ -10,12 +10,21 @@ If it's ES module then value of this in global scope is always undefined in both
 and value of non ES module is always pointing to the window object in both modes(strict and non-strict)
 */
 
-// // Strict:
+// Non-ES module
+// Strict:
 // "use strict";
+console.log(this); // Window
+
+// Non strict:
+console.log(this); // Window
+
+// ES module
+// Strict:
+// ("use strict");
 console.log(this); // undefined
 
-// // Non strict:
-console.log(this); // Window
+// Non strict:
+console.log(this); // undefined
 
 // 2. Function scope:
 /*
