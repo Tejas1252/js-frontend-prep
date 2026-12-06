@@ -40,6 +40,13 @@ function foo() {
 
 foo(); // output: Window
 
+const foo12 = () => {
+  console.log(this);
+};
+
+foo12(); // window => non-es mode
+foo12(); // undefined => es mode
+
 // b. strict
 // ("use strict");
 function foo2() {
